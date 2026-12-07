@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs Session Saver Settings</title>
+  <link rel="icon" href="img-3232.png">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="browser-support.js" defer></script>
+  <script src="diagnostics.js" defer></script>
+  <script src="popup.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="settings-diagnostics.js" defer></script>
+</head>
+<body class="light-mode">
+  <a class="skip-link" href="#settings-main" data-translate="settings_skip">Skip to settings</a>
+  <div class="settings-shell">
+    <aside class="settings-sidebar">
+      <div class="settings-brand">
+        <img src="img-4848.png" width="36" height="36" alt="">
+        <span>Tabs Session Saver<small data-translate="settings_title">Settings</small></span>
+      </div>
+      <nav class="settings-nav" aria-label="Settings sections" data-translate-aria-label="settings_navigation">
+        <p class="nav-caption" data-translate="settings_preferences">Preferences</p>
+        <a href="#appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-2.2c-.9 0-1.4-1-.9-1.7l1.1-1.8C15.5 4.3 13.8 3 12 3z"/><circle cx="7.5" cy="10.5" r=".7"/><circle cx="10.5" cy="7.5" r=".7"/><circle cx="14" cy="7.8" r=".7"/></svg><span data-translate="appearance_title">Appearance</span></a>
+        <a href="#general"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18z"/></svg><span data-translate="language_label">Language</span></a>
+        <a href="#restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7M12 8v4l3 2"/></svg><span data-translate="restore_behavior_title">Restore behavior</span></a>
+        <a href="#automation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-translate="auto_save_title">Auto Save</span></a>
+        <p class="nav-caption" data-translate="settings_data">Your data</p>
+        <a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span data-translate="backup_title">Backup</span></a>
+        <a href="#cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.2-2A5 5 0 0 0 7 18z"/></svg><span data-translate="cloud_sync_title">Cloud Sync</span></a>
+        <p class="nav-caption" data-translate="settings_more">More</p>
+        <a href="#diagnostics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM7 12h3l2-5 2 10 2-5h2"/></svg><span data-translate="diagnostics_title">Diagnostics</span></a>
+        <a href="#newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span data-translate="newsletter_title">Newsletter</span></a>
+        <a href="#resources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg><span data-translate="settings_about">About &amp; support</span></a>
+      </nav>
+      <div class="sidebar-footer"><span>Tabs Session Saver</span><span class="settings-version">v8.1.0</span></div>
+    </aside>
+
+    <main id="settings-main" class="settings-main" tabindex="-1">
+      <header class="settings-topbar">
+        <div class="settings-breadcrumb"><span data-translate="settings_title">Settings</span><span aria-hidden="true">/</span><span id="settings-current-section" data-translate="appearance_title">Appearance</span></div>
+      </header>
+      <div class="settings-content">
+        <section id="appearance" class="settings-panel" aria-labelledby="appearance-title">
+          <div class="panel-heading"><h1 id="appearance-title" tabindex="-1" data-translate="appearance_title">Appearance</h1><p data-translate="settings_appearance_description">A workspace that feels like yours. Choose your colors and layout.</p></div>
+          <div class="settings-card">
+            <fieldset class="theme-picker" aria-describedby="themes-description">
+            <legend data-translate="themes_label">Themes</legend>
+            <p id="themes-description" class="settings-description" data-translate="themes_description">Choose a palette for the entire extension. Each theme includes light and dark colors.</p>
+            <div class="theme-grid">
+              <label class="theme-option" data-theme="classic">
+                <input type="radio" name="appearanceTheme" value="classic">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_classic">Classic</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+              <label class="theme-option" data-theme="ocean">
+                <input type="radio" name="appearanceTheme" value="ocean">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_ocean">Ocean</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+              <label class="theme-option" data-theme="forest">
+                <input type="radio" name="appearanceTheme" value="forest">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_forest">Forest</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+              <label class="theme-option" data-theme="lavender">
+                <input type="radio" name="appearanceTheme" value="lavender">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_lavender">Lavender</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+              <label class="theme-option" data-theme="rose">
+                <input type="radio" name="appearanceTheme" value="rose">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_rose">Rose</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+              <label class="theme-option" data-theme="sand">
+                <input type="radio" name="appearanceTheme" value="sand">
+                <span class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-name" data-translate="theme_sand">Sand</span>
+                <span class="theme-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </label>
+            </div>
+          </fieldset>
+          </div>
+          <div class="settings-card setting-rows">
+            <div class="setting-row"><div class="setting-copy"><label for="darkMode" data-translate="dark_mode_label">Dark mode</label><p id="dark-mode-description" data-translate="settings_dark_description">Use a darker palette across the extension.</p></div><label class="toggle-switch"><input type="checkbox" id="darkMode" aria-describedby="dark-mode-description" aria-label="Dark mode" data-translate-aria-label="dark_mode_label"><span class="slider" aria-hidden="true"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><label for="popupSize" data-translate="popup_size_label">Popup size</label><p id="popup-size-description" data-translate="settings_size_description">Choose how much room your saved sessions have.</p></div><select id="popupSize" aria-describedby="popup-size-description"><option value="small" data-translate="popup_size_small">Small</option><option value="medium" data-translate="popup_size_medium">Medium</option><option value="large" data-translate="popup_size_large">Large</option><option value="huge" data-translate="popup_size_huge">Huge (Full tab)</option></select></div>
+            <div id="accent-color-setting" class="setting-row"><div class="setting-copy"><label for="accentColor" data-translate="color_label">Accent color</label><p id="accent-description" data-translate="settings_accent_description">Personalize the highlights of the Classic theme.</p></div><select id="accentColor" aria-describedby="accent-description"><option value="" data-translate="theme_default_accent">Theme default</option><option value="#4c6ef5" data-translate="color_blue">Blue</option><option value="#228b22" data-translate="color_green">Green</option><option value="#ffb020" data-translate="color_yellow">Yellow</option><option value="#f35f5f" data-translate="color_red">Red</option><option value="#8b5cf6" data-translate="color_purple">Purple</option></select></div>
+          </div>
+        </section>
+
+        <section id="general" class="settings-panel" aria-labelledby="language-title">
+          <div class="panel-heading"><h1 id="language-title" tabindex="-1" data-translate="language_label">Language</h1><p data-translate="settings_language_description">Choose the language used throughout the extension.</p></div>
+          <div class="settings-card setting-rows"><div class="setting-row"><div class="setting-copy"><label for="language" data-translate="language_label">Language</label><p data-translate="settings_language_note">Applies to settings and your session manager.</p></div><select id="language"><option value="en">English</option><option value="es">Español</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div></div>
+        </section>
+
+        <section id="restore" class="settings-panel" aria-labelledby="restore-behavior-title">
+          <div class="panel-heading"><h1 id="restore-behavior-title" tabindex="-1" data-translate="restore_behavior_title">Restore behavior</h1><p data-translate="restore_behavior_description">Choose where the last window of a restored session opens.</p></div>
+          <div class="settings-card restore-mode-options" role="radiogroup" aria-labelledby="restore-behavior-title">
+            <label class="restore-mode-option"><input type="radio" name="restoreMode" value="new_windows"><svg class="restore-preview" viewBox="0 0 180 92" aria-hidden="true"><rect x="49" y="13" width="102" height="59" rx="5"/><path d="M49 27h102"/><rect x="26" y="29" width="102" height="59" rx="5"/><path d="M26 43h102M35 36h2m5 0h2m5 0h2"/></svg><span class="restore-mode-copy"><span class="restore-mode-label" data-translate="restore_new_windows_label">Restore in new windows</span><span class="restore-mode-detail" data-translate="restore_new_windows_description">Every saved window opens separately. Your current window stays unchanged.</span></span></label>
+            <label class="restore-mode-option"><input type="radio" name="restoreMode" value="current_window"><svg class="restore-preview" viewBox="0 0 180 92" aria-hidden="true"><rect x="26" y="13" width="128" height="75" rx="5"/><path d="M26 34h128M34 34V22h35v12m4 0V22h35v12m4 0V22h34v12"/><path class="restore-preview-accent" d="M34 22h35v12H34zm39 0h35v12H73z"/></svg><span class="restore-mode-copy"><span class="restore-mode-label" data-translate="restore_current_window_label">Restore into the current window</span><span class="restore-mode-detail" data-translate="restore_current_window_description">The last saved window is added before your current tabs. Other saved windows still open separately.</span></span></label>
+          </div>
+        </section>
+
+        <section id="automation" class="settings-panel" aria-labelledby="auto-save-title">
+          <div class="panel-heading"><h1 id="auto-save-title" tabindex="-1" data-translate="auto_save_title">Auto Save</h1><p data-translate="auto_save_description">Automatically capture the current session on a schedule.</p></div>
+          <div class="settings-card setting-rows">
+            <div class="setting-row"><div class="setting-copy"><label for="autoSaveEnabled" data-translate="auto_save_toggle_label">Enable Auto Save</label><p data-translate="auto_save_description">Automatically capture the current session on a schedule.</p></div><label class="toggle-switch"><input type="checkbox" id="autoSaveEnabled" aria-label="Enable Auto Save" data-translate-aria-label="auto_save_toggle_label"><span class="slider" aria-hidden="true"></span></label></div>
+            <div id="autoSaveIntervalGroup" class="setting-row auto-save-interval"><label for="autoSaveInterval" data-translate="auto_save_interval_label">Save every</label><div class="interval-control"><input id="autoSaveInterval" type="number" min="10" step="1" value="10" inputmode="numeric"><span data-translate="auto_save_interval_unit">minutes</span></div></div>
+            <div class="setting-row"><div class="setting-copy"><label for="autoSaveOnExitEnabled" data-translate="auto_save_on_exit_toggle_label">Save when Chrome closes</label></div><label class="toggle-switch"><input type="checkbox" id="autoSaveOnExitEnabled" aria-label="Save when Chrome closes" data-translate-aria-label="auto_save_on_exit_toggle_label"><span class="slider" aria-hidden="true"></span></label></div>
+            <div class="setting-row"><label for="autoSaveGroupMode" data-translate="auto_save_group_mode_label">Auto Save grouping</label><select id="autoSaveGroupMode"><option value="smart" data-translate="auto_save_group_mode_smart">Smart</option><option value="day" data-translate="auto_save_group_mode_day">By day</option><option value="session" data-translate="auto_save_group_mode_session">By browser session</option><option value="none" data-translate="auto_save_group_mode_none">No grouping</option></select></div>
+          </div>
+        </section>
+
+        <section id="data" class="settings-panel" aria-labelledby="backup-title">
+          <div class="panel-heading"><h1 id="backup-title" tabindex="-1" data-translate="backup_title">Backup</h1><p data-translate="backup_description">Export a backup or import saved sessions.</p></div>
+          <div class="backup-grid">
+            <div class="settings-card backup-card"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><h2 data-translate="settings_export_title">Keep a copy</h2><p class="settings-description" data-translate="settings_export_description">Download all your saved sessions in one JSON file.</p><button id="exportSessions" data-translate="export_button">Export saved sessions (JSON)</button></div>
+            <div class="settings-card backup-card"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><h2 data-translate="settings_import_title">Bring sessions back</h2><p class="settings-description" data-translate="settings_import_description">Choose a JSON backup to merge or replace your sessions. Maximum 5 MB.</p><button id="importSessions" class="button-secondary" data-translate="import_button">Import sessions (JSON)</button><input type="file" id="importFileInput" accept="application/json,.json" hidden></div>
+          </div>
+        </section>
+
+        <section id="cloud" class="settings-panel" aria-labelledby="cloud-sync-title">
+          <div class="panel-heading"><h1 id="cloud-sync-title" tabindex="-1" data-translate="cloud_sync_title">Cloud Sync</h1><p data-translate="cloud_sync_description">Optional multi-device sync. Core sessions still work locally without an account.</p></div>
+          <form id="cloud-sync-form" class="settings-card cloud-sync-form" novalidate>
+            <div class="cloud-account-header"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.2-2A5 5 0 0 0 7 18z"/></svg><div><h2 data-translate="settings_cloud_account">Your sync account</h2><p id="cloudSyncAccount" class="cloud-sync-account"></p></div></div>
+            <div class="cloud-sync-secondary-actions"><button id="cloudSyncLogin" type="button" data-translate="cloud_sync_register_button">Create sync account / Login</button><button id="cloudSyncPush" class="button-secondary" type="button" data-translate="cloud_sync_push_button" disabled>Push</button><button id="cloudSyncPull" class="button-secondary" type="button" data-translate="cloud_sync_pull_button" disabled>Pull</button><button id="cloudSyncDisconnect" class="button-quiet" type="button" data-translate="cloud_sync_disconnect_button" disabled>Disable</button></div>
+            <p id="cloudSyncStatus" class="cloud-sync-status status-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="settings-card cloud-details"><h2 data-translate="settings_cloud_scope">What gets synced</h2><p class="settings-description" data-translate="cloud_sync_limits_note">Cloud Sync sends up to 10 recent manual sessions, newest first, stopping before the next whole session would exceed 300 URLs. Sessions are never split; the rest and automatic saves stay local. Cloud snapshots also have a 512 KB limit.</p><div class="cloud-limits" aria-hidden="true"><span><strong>10</strong><span data-translate="manual_sessions_tab">Manually Saved</span></span><span><strong>300</strong>URLs</span><span><strong>512 KB</strong><span data-translate="settings_cloud_snapshot">Snapshot</span></span></div><p class="settings-description" data-translate="cloud_sync_auto_note">After local changes, Cloud Sync pushes automatically after about 10 minutes and also tries to sync when the browser closes. Push writes are rate-limited by the cloud service.</p></div>
+        </section>
+
+        <section id="newsletter" class="settings-panel" aria-labelledby="newsletter-title">
+          <div class="panel-heading"><h1 id="newsletter-title" tabindex="-1" data-translate="newsletter_title">Newsletter</h1></div>
+          <form id="newsletter-form" class="settings-card newsletter-form" novalidate>
+            <div class="newsletter-field"><label for="newsletterEmail" data-translate="newsletter_email_label">Email address</label><input id="newsletterEmail" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" data-translate-placeholder="newsletter_email_placeholder" aria-describedby="newsletterStatus"></div><div class="newsletter-actions"><button id="newsletterSubmit" type="submit" data-translate="newsletter_subscribe_button">Subscribe</button></div><p id="newsletterStatus" class="newsletter-status status-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="diagnostics" class="settings-panel" aria-labelledby="diagnostics-title">
+          <div class="panel-heading"><h1 id="diagnostics-title" tabindex="-1" data-translate="diagnostics_title">Diagnostics</h1><p data-translate="diagnostics_description">Check local storage and download a report to help troubleshoot problems.</p></div>
+          <div class="settings-card">
+            <h2 id="diagnostics-storage-label" data-translate="diagnostics_storage">Local storage</h2>
+            <p id="diagnostics-usage" class="settings-description" role="status" aria-live="polite"></p>
+            <progress id="diagnostics-meter" max="100" value="0" aria-labelledby="diagnostics-storage-label" aria-describedby="diagnostics-usage"></progress>
+            <p id="diagnostics-summary" class="settings-description"></p>
+            <p class="settings-description" data-translate="diagnostics_cleanup">At 90% of the storage limit, older or identical automatic saves are removed until usage is below 85%, where possible. Manual sessions and the latest scheduled and exit saves are kept.</p>
+            <button id="diagnostics-refresh" type="button" class="button-secondary" data-translate="diagnostics_refresh">Refresh usage</button>
+          </div>
+          <div class="settings-card">
+            <h2 data-translate="diagnostics_export_title">Logs and diagnostic report</h2>
+            <p class="settings-description" data-translate="diagnostics_logs_note">Includes the latest 200 events, session counts and sizes, extension and browser versions, storage usage, and Auto Save and Cloud Sync status. Logs start with this update and stay on this device.</p>
+            <p class="settings-description" data-translate="diagnostics_anonymous_note">The anonymized report excludes URLs, account details and tokens. Session names and free-text error messages are replaced with placeholders.</p>
+            <div class="diagnostics-actions"><button id="diagnostics-export-anonymous" type="button" data-translate="diagnostics_export_anonymous">Export anonymized logs (JSON)</button><button id="diagnostics-export-full" type="button" class="button-secondary" data-translate="diagnostics_export_full">Export full logs (JSON)</button></div>
+            <p class="settings-description" data-translate="diagnostics_full_note">Full logs can contain session names and URLs from technical errors. Review the file before sharing it. This report is not a session backup.</p>
+            <p id="diagnostics-status" class="status-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="resources" class="settings-panel" aria-labelledby="resources-title">
+          <div class="panel-heading"><h1 id="resources-title" tabindex="-1" data-translate="settings_about">About &amp; support</h1><p data-translate="settings_about_description">Everything you need to find us, get help, and learn more.</p></div>
+          <div class="settings-card about-card"><div class="about-brand"><img src="img-4848.png" width="48" height="48" alt=""><div><h2>Tabs Session Saver</h2><span class="settings-version">v8.1.0</span></div></div><h3 data-translate="resources_title">Get the extension</h3><div class="extension-primary-links"><a class="button-secondary" href="https://chromewebstore.google.com/detail/tabs-session-saver/njbmclamamhckchdanoobkhadhmbdobp?authuser=0&hl=it" target="_blank" rel="noopener">Chrome Web Store<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></svg></a><a class="button-secondary" href="https://github.com/paoloronco/tab-session-saver" target="_blank" rel="noopener"><span data-translate="github_link">Source code on GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/></svg></a></div><div class="footer-contact-line"><span data-translate="settings_contact">Need a hand?</span><a href="mailto:info@paoloronco.it">info@paoloronco.it</a></div></div>
+          <div id="browser-support-group" class="settings-card settings-browser-support" style="display: none;"><h2 data-translate="browser_support_label">Browser Support</h2><div id="browser-support-info" class="browser-support-info"><span data-translate="browser_support_loading">Detecting browser…</span></div></div>
+          <footer class="settings-footer"><div class="footer-secondary-links"><a href="https://tabsessionsaver.paoloronco.it/" target="_blank" rel="noopener" data-translate="settings_website">Website</a><a href="https://tabsessionsaver.paoloronco.it/legal" target="_blank" rel="noopener" data-translate="settings_legal">Legal</a><a href="https://tabsessionsaver.paoloronco.it/privacy" target="_blank" rel="noopener" data-translate="privacy_policy_link">Privacy Policy</a><a href="https://tabsessionsaver.paoloronco.it/terms" target="_blank" rel="noopener" data-translate="settings_terms">Terms</a><a href="https://tabsessionsaver.paoloronco.it/oauth-disclosure" target="_blank" rel="noopener">OAuth</a><a href="https://tabsessionsaver.paoloronco.it/data-deletion" target="_blank" rel="noopener" data-translate="settings_delete_data">Data deletion</a></div><p>© 2025 Paolo Ronco · <span data-translate="rights_reserved">All rights reserved</span></p></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome — Tab Session Saver</title>
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#0f172a; --card:#111b33; --muted:#9aa3b2;
+      --text:#e6eef8; --accent:#58a6ff; --accent-2:#7bdcff; --ring:rgba(88,166,255,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at -10% -20%, rgba(123,220,255,.08), transparent 55%),
+        radial-gradient(900px 500px at 110% 10%, rgba(88,166,255,.09), transparent 60%),
+        linear-gradient(180deg, #081126 0%, #0b1020 100%);
+    }
+    .wrap{max-width:1080px;margin:24px auto 48px;padding:0 20px}
+    /* Topbar */
+    .topbar{
+      display:flex;align-items:center;gap:12px;justify-content:space-between;
+      padding:10px 14px;margin-bottom:16px;border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06)
+    }
+    .lang-select{display:flex;align-items:center;gap:8px}
+    label.small{font-size:.9rem;color:var(--muted)}
+    select#lang{
+      appearance:none;background:var(--panel);color:var(--text);
+      border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 34px 8px 10px;
+      font-weight:600;position:relative
+    }
+    .select-wrap{position:relative;display:inline-block}
+    .select-wrap:after{
+      content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);
+      color:#cfe9ff;pointer-events:none
+    }
+    .logo-top{height:36px;width:auto;border-radius:8px}
+    header.hero{
+      display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04)
+    }
+    .logo{width:64px;height:64px;border-radius:12px;object-fit:contain;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+    h1{margin:0;font-size:1.7rem}
+    .lead{margin:.35rem 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px}
+    @media (max-width:960px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:14px;
+      padding:18px; box-shadow:0 10px 30px rgba(2,8,20,.35)
+    }
+    .card h2{margin:0 0 10px 0;font-size:1.1rem}
+    .muted{color:var(--muted)}
+    .list{margin:0;padding-left:1.1rem}
+    .list li{margin:.3rem 0}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+      padding:6px 10px;background:rgba(123,220,255,.12);color:#cfe9ff;font-size:.9rem
+    }
+    .panel{
+      background:var(--panel);border:1px solid rgba(255,255,255,.05);
+      padding:16px;border-radius:12px
+    }
+
+    /* Screenshot blocks */
+    .steps{display:grid;grid-template-columns:1fr;gap:16px}
+    .step{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden}
+    .step-header{
+      display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .step-num{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;
+      background:rgba(88,166,255,.18);color:#cfe9ff;font-weight:700;box-shadow:inset 0 0 0 1px var(--ring)}
+    .step-title{font-weight:700}
+    figure{margin:0;background:#0a1428}
+    img.scr{
+      width:100%;display:block;border-top:1px solid rgba(255,255,255,.05);
+      border-bottom:1px solid rgba(255,255,255,.05)
+    }
+    figcaption{padding:12px 14px;color:var(--muted);font-size:.95rem}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:900px){.two-col{grid-template-columns:1fr}}
+
+    /* CTA / footer */
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      appearance:none;border:0;border-radius:10px;padding:10px 14px;font-weight:700;
+      background:linear-gradient(180deg, var(--accent), #3e86df); color:#061a34;
+      text-decoration:none; box-shadow:0 6px 18px rgba(88,166,255,.35)
+    }
+    .btn.ghost{background:transparent;color:#cfe9ff;border:1px solid rgba(255,255,255,.12)}
+    footer{margin-top:18px;color:var(--muted);font-size:.9rem}
+    code.inline{background:#0a1630;padding:.15rem .35rem;border:1px solid rgba(255,255,255,.08);border-radius:6px}
+
+    .inline-svg{height:18px;width:18px;vertical-align:-3px;margin-right:6px}
+
+    /* Browser compatibility warning */
+    .browser-warn{
+      display:none;align-items:flex-start;gap:12px;
+      background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.4);
+      border-radius:12px;padding:14px 16px;margin-bottom:18px;
+      font-size:.95rem;color:#c8941a;line-height:1.5
+    }
+    .browser-warn-icon{font-size:1.4rem;line-height:1;flex-shrink:0}
+    .browser-warn-body{flex:1}
+    .browser-warn-title{font-weight:700;margin-bottom:4px}
+    .browser-warn-close{
+      background:none;border:none;cursor:pointer;color:inherit;
+      font-size:1.2rem;line-height:1;opacity:.6;padding:0;flex-shrink:0
+    }
+    .browser-warn-close:hover{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- TOPBAR with language and logo -->
+    <div class="topbar">
+      <div class="lang-select">
+        <label class="small" for="lang" data-i18n="lang_label">Language</label>
+        <span class="select-wrap">
+          <select id="lang" aria-label="Language">
+            <option value="en" selected>English</option>
+            <option value="it">Italiano</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+          </select>
+        </span>
+      </div>
+      
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <img class="logo" src="https://storage.googleapis.com/chromeext-tabssessionsaver/logo.png" alt="Tab Session Saver logo"/>
+      <div>
+        <h1 data-i18n="hero_title">Welcome to Tab Session Saver</h1>
+        <p class="lead" data-i18n="hero_lead">Save, manage, restore, export and import tab groups. Everything stays <strong>on your device</strong> unless you enable Cloud Sync.</p>
+      </div>
+    </header>
+
+    <!-- Browser compatibility warning (shown by JS only on non-Chrome browsers) -->
+    <div id="browser-warn" class="browser-warn" role="alert" aria-live="polite">
+      <span class="browser-warn-icon" aria-hidden="true">&#9888;</span>
+      <div class="browser-warn-body">
+        <div class="browser-warn-title" id="browser-warn-title"></div>
+        <div id="browser-warn-text"></div>
+      </div>
+      <button class="browser-warn-close" id="browser-warn-close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <div class="grid">
+      <!-- Left column -->
+      <main class="steps">
+
+        <!-- 1. Pin extension -->
+        <section class="step">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title" data-i18n="step1_title">Make sure the extension is pinned</div>
+          </div>
+          <figure>
+            <img class="scr" src="https://storage.googleapis.com/chromeext-tabssessionsaver/1-estensions-pinning.png" alt="Screenshot: extension pinned in the Chrome toolbar" />
+            <figcaption data-i18n-html="step1_caption"></figcaption>
+          </figure>
+        </section>
+
+        <!-- 2. Main page list -->
+        <section class="step">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title" data-i18n="step2_title">Main page — all saved sessions</div>
+          </div>
+          <figure>
+            <img class="scr" src="https://storage.googleapis.com/chromeext-tabssessionsaver/2-mainpage.png" alt="Screenshot: main page with the sessions list" />
+            <figcaption data-i18n="step2_caption">
+              Press <strong>Save tabs</strong> to store the current window. Each card is a session with name and timestamp. Open the session or use the ⋮ menu for quick actions.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 3. Session menu -->
+        <section class="step">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <div class="step-title" data-i18n="step3_title">Rename, restore, preview, delete</div>
+          </div>
+          <figure>
+            <img class="scr" src="https://storage.googleapis.com/chromeext-tabssessionsaver/3-mainpage-menu.png" alt="Screenshot: session actions menu" />
+            <figcaption class="two-col">
+              <div class="panel"><strong data-i18n="rename">Rename</strong><br /><span data-i18n="rename_caption">Change the session name (e.g., “Study”, “Work”).</span></div>
+              <div class="panel"><strong data-i18n="restore">Restore</strong><br /><span data-i18n="restore_caption">Open all tabs in a new window in the original order.</span></div>
+              <div class="panel"><strong data-i18n="preview">Show preview</strong><br /><span data-i18n="preview_caption">See the list of URLs before restoring.</span></div>
+              <div class="panel"><strong data-i18n="delete">Delete</strong><br /><span data-i18n="delete_caption">Remove the session permanently.</span></div>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. Settings -->
+        <section class="step">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <div class="step-title" data-i18n="step4_title">Settings — language, color & backup</div>
+          </div>
+          <figure>
+            <figcaption>
+              <div class="two-col">
+                <div class="panel">
+                  <strong data-i18n="language">Language</strong><br />
+                  <span data-i18n="language_caption">Choose the UI language.</span>
+                  <hr class="muted" />
+                  <strong data-i18n="main_color">Main color</strong><br />
+                  <span data-i18n="main_color_caption">Pick the popup accent color.</span>
+                </div>
+                <div class="panel">
+                  <strong data-i18n="export">Export saved sessions (JSON)</strong><br />
+                  <span data-i18n="export_caption">Download a .json backup to move to another device.</span>
+                  <br /><br />
+                  <strong data-i18n="import">Import sessions (JSON)</strong><br />
+                  <span data-i18n="import_caption">Load a previously exported file. Sessions are safely added/updated.</span>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="tips">Quick tips</h2>
+          <ul class="list muted">
+            <li data-i18n="tip1">Sessions keep tab titles and URLs in the original order.</li>
+            <li data-i18n="tip3">Moving to a new computer? <strong>Export → Import</strong>.</li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- Right column -->
+      <aside>
+        <div class="card">
+          <h2 data-i18n="start_title">Get started</h2>
+          <ol class="muted">
+            <li data-i18n="start1">Pin the extension and open the popup.</li>
+            <li data-i18n="start2">Press <strong>Save tabs</strong> to store the current window.</li>
+            <li data-i18n="start3">Use the ⋮ menu to rename, restore, preview or delete.</li>
+            <li data-i18n="start4">Open <strong>Settings</strong> to back up or restore via JSON.</li>
+          </ol>
+          <div class="cta">
+            <a class="btn" href="https://chromewebstore.google.com/detail/tabs-session-saver/njbmclamamhckchdanoobkhadhmbdobp" target="_blank" rel="noopener" data-i18n="open_cws">Open on Chrome Web Store</a>
+            <a class="btn" href="https://github.com/paoloronco/tab-session-saver" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="#" id="btn-close" data-i18n="close">Close</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2 data-i18n="privacy_title">Privacy</h2>
+          <p class="muted" data-i18n-html="privacy_text">
+            Session data is stored <strong>locally</strong> using <code class="inline">chrome.storage.local</code> by default. If Cloud Sync is enabled, saved sessions are sent to your configured sync endpoint.
+          </p>
+        </div>
+
+        <footer>
+          <small>Version 8.1.0 • © 2025 Paolo Ronco • <a href="https://github.com/paoloronco/tab-session-saver" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline">GitHub</a></small>
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <script src="browser-support.js" defer></script>
+  <script src="welcome.js?v=2" defer></script>
+ </body>
+ </html>
